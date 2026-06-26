@@ -1,4 +1,4 @@
-import { Save } from "lucide-react";
+import { BellRing, Mail, Save, ShieldCheck } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { updateSettings } from "@/lib/actions";
 import { getAppData } from "@/lib/data";
@@ -14,11 +14,26 @@ export default async function SettingsPage({
 
   return (
     <AppShell demoMode={data.demoMode}>
-      <div className="mx-auto max-w-2xl">
-        <div className="mb-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-pine">Settings</p>
-          <h1 className="mt-2 text-3xl font-semibold text-ink">Account and alert preferences</h1>
-        </div>
+      <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+        <aside className="surface-dark metric-grid rounded-lg p-6 shadow-soft">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-sky-100">Settings</p>
+          <h1 className="mt-3 text-4xl font-semibold text-white">Keep alerts pointed at the right inbox.</h1>
+          <div className="mt-6 grid gap-3">
+            <div className="flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 px-4 py-3 text-sm font-semibold text-white">
+              <Mail className="h-4 w-4 text-sky-200" aria-hidden="true" />
+              Alert destination
+            </div>
+            <div className="flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 px-4 py-3 text-sm font-semibold text-white">
+              <BellRing className="h-4 w-4 text-amber-200" aria-hidden="true" />
+              Downtime and recovery emails
+            </div>
+            <div className="flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 px-4 py-3 text-sm font-semibold text-white">
+              <ShieldCheck className="h-4 w-4 text-emerald-200" aria-hidden="true" />
+              Supabase-backed account
+            </div>
+          </div>
+        </aside>
+        <div>
         {params.saved ? (
           <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
             Settings saved.
@@ -30,6 +45,10 @@ export default async function SettingsPage({
           </div>
         ) : null}
         <form action={updateSettings} className="panel grid gap-5 rounded-lg p-6">
+          <div>
+            <h2 className="text-xl font-semibold text-ink">Alert preferences</h2>
+            <p className="mt-1 text-sm text-slate-500">These settings control where downtime notices are sent.</p>
+          </div>
           <label className="grid gap-2">
             <span className="text-sm font-semibold text-slate-700">Company name</span>
             <input
@@ -57,6 +76,7 @@ export default async function SettingsPage({
             Save settings
           </button>
         </form>
+        </div>
       </div>
     </AppShell>
   );

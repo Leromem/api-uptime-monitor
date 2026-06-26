@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: light;
-  background: #f7faf8;
+  background: #f4f7f5;
   color: #172121;
 }
 
@@ -15,8 +15,9 @@
 body {
   margin: 0;
   background:
-    linear-gradient(180deg, rgba(238, 243, 241, 0.85), rgba(247, 250, 248, 0.95)),
-    #f7faf8;
+    radial-gradient(circle at top left, rgba(45, 156, 219, 0.12), transparent 26rem),
+    linear-gradient(180deg, rgba(238, 243, 241, 0.95), rgba(247, 250, 248, 0.96) 26rem, #f4f7f5),
+    #f4f7f5;
   color: #172121;
 }
 
@@ -33,6 +34,20 @@ select {
 
 .panel {
   border: 1px solid rgba(23, 33, 33, 0.1);
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 18px 50px rgba(23, 33, 33, 0.07);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 50px rgba(23, 33, 33, 0.08);
+}
+
+.surface-dark {
+  background:
+    linear-gradient(135deg, rgba(35, 83, 71, 0.98), rgba(23, 33, 33, 0.98)),
+    #172121;
+  color: white;
+}
+
+.metric-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 34px 34px;
 }

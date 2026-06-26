@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, FileWarning, TimerReset } from "lucide-react";
+import { ArrowLeft, CheckCircle2, FileWarning, Link2, TimerReset } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { ResponseTimeChart } from "@/components/charts";
 import { StatCard } from "@/components/stat-card";
@@ -25,30 +25,42 @@ export default async function MonitorDetailsPage({ params }: { params: Promise<{
           Back to dashboard
         </Link>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-3xl font-semibold text-ink">{data.monitor.name}</h1>
-              <StatusBadge status={data.monitor.status} />
+        <section className="surface-dark metric-grid rounded-lg p-6 shadow-soft">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-4xl font-semibold text-white">{data.monitor.name}</h1>
+                <StatusBadge status={data.monitor.status} />
+              </div>
+              <p className="mt-3 flex max-w-3xl items-center gap-2 break-all text-sm font-medium text-slate-200">
+                <Link2 className="h-4 w-4 shrink-0 text-sky-200" aria-hidden="true" />
+                {data.monitor.url}
+              </p>
             </div>
-            <p className="mt-2 break-all text-sm text-slate-500">{data.monitor.url}</p>
+            <div className="rounded-lg border border-white/15 bg-white/10 p-4 text-white">
+              <p className="text-sm font-semibold text-sky-100">Expected response</p>
+              <p className="mt-2 text-3xl font-semibold">{data.monitor.expected_status_code}</p>
+              <p className="mt-1 text-sm text-slate-200">{data.monitor.slow_threshold_ms} ms slow threshold</p>
+            </div>
           </div>
-        </div>
+        </section>
 
         <section className="grid gap-4 md:grid-cols-3">
-          <StatCard label="Uptime" value={formatPercent(uptimePercentage(checks))} detail="Recent stored checks" icon={CheckCircle2} />
-          <StatCard label="Average response" value={`${averageResponseTime(checks)} ms`} detail="Across visible history" icon={TimerReset} />
-          <StatCard label="Incidents" value={String(incidents.length)} detail={`${incidents.filter((incident) => incident.status === "open").length} open`} icon={FileWarning} />
+          <StatCard label="Uptime" value={formatPercent(uptimePercentage(checks))} detail="Recent stored checks" icon={CheckCircle2} tone="pine" />
+          <StatCard label="Average response" value={`${averageResponseTime(checks)} ms`} detail="Across visible history" icon={TimerReset} tone="sky" />
+          <StatCard label="Incidents" value={String(incidents.length)} detail={`${incidents.filter((incident) => incident.status === "open").length} open`} icon={FileWarning} tone="coral" />
         </section>
 
         <section className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
           <div className="panel rounded-lg p-5">
             <h2 className="text-lg font-semibold text-ink">Response time</h2>
+            <p className="mt-1 text-sm text-slate-500">Recent check latency, including slow responses.</p>
             <ResponseTimeChart checks={checks} />
           </div>
           <div className="panel rounded-lg">
             <div className="border-b border-slate-200 px-5 py-4">
               <h2 className="text-lg font-semibold text-ink">Failure logs</h2>
+              <p className="mt-1 text-sm text-slate-500">Recorded failures and timeout details.</p>
             </div>
             <div className="divide-y divide-slate-100">
               {checks.filter((check) => check.result === "down").length ? (
@@ -56,7 +68,7 @@ export default async function MonitorDetailsPage({ params }: { params: Promise<{
                   .filter((check) => check.result === "down")
                   .slice(0, 8)
                   .map((check) => (
-                    <div key={check.id} className="px-5 py-4">
+                    <div key={check.id} className="px-5 py-4 hover:bg-rose-50/50">
                       <p className="font-semibold text-ink">{check.error_message ?? "Request failed"}</p>
                       <p className="mt-1 text-sm text-slate-500">{new Date(check.checked_at).toLocaleString()}</p>
                     </div>
@@ -71,6 +83,7 @@ export default async function MonitorDetailsPage({ params }: { params: Promise<{
         <section className="panel rounded-lg">
           <div className="border-b border-slate-200 px-5 py-4">
             <h2 className="text-lg font-semibold text-ink">Recent checks</h2>
+            <p className="mt-1 text-sm text-slate-500">Each stored check with result, code, response time, and failure message.</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
@@ -85,7 +98,7 @@ export default async function MonitorDetailsPage({ params }: { params: Promise<{
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {checks.map((check) => (
-                  <tr key={check.id}>
+                  <tr key={check.id} className="hover:bg-mist/50">
                     <td className="px-5 py-3 text-slate-600">{new Date(check.checked_at).toLocaleString()}</td>
                     <td className="px-5 py-3">
                       <StatusBadge status={check.result} />
