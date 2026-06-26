@@ -1,0 +1,20 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" fill="#F7FAF8"/>
+  <rect width="1280" height="72" fill="white"/>
+  <text x="64" y="132" font-family="Arial" font-size="16" font-weight="700" fill="#235347">WEEKLY REPORTS</text>
+  <text x="64" y="178" font-family="Arial" font-size="38" font-weight="700" fill="#172121">Uptime performance</text>
+  <rect x="64" y="230" width="1110" height="296" rx="8" fill="white" stroke="#D9E3DF"/>
+  <text x="96" y="284" font-family="Arial" font-size="22" font-weight="700" fill="#172121">Uptime trend</text>
+  <rect x="118" y="448" width="110" height="38" rx="4" fill="#235347"/>
+  <rect x="278" y="410" width="110" height="76" rx="4" fill="#235347"/>
+  <rect x="438" y="374" width="110" height="112" rx="4" fill="#235347"/>
+  <rect x="598" y="430" width="110" height="56" rx="4" fill="#235347"/>
+  <rect x="758" y="352" width="110" height="134" rx="4" fill="#235347"/>
+  <rect x="918" y="386" width="110" height="100" rx="4" fill="#235347"/>
+  <rect x="64" y="568" width="1110" height="154" rx="8" fill="white" stroke="#D9E3DF"/>
+  <text x="96" y="620" font-family="Arial" font-size="20" font-weight="700" fill="#172121">Report history</text>
+  <text x="96" y="672" font-family="Arial" font-size="16" fill="#64748B">Jun 15 - Jun 21</text>
+  <text x="330" y="672" font-family="Arial" font-size="16" font-weight="700" fill="#172121">99.42%</text>
+  <text x="520" y="672" font-family="Arial" font-size="16" fill="#64748B">2 incidents</text>
+  <text x="740" y="672" font-family="Arial" font-size="16" fill="#64748B">812 ms avg</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" fill="#F7FAF8"/>
+  <rect width="1280" height="72" fill="white"/>
+  <rect x="48" y="24" width="210" height="24" rx="4" fill="#235347"/>
+  <rect x="56" y="112" width="260" height="122" rx="8" fill="white" stroke="#D9E3DF"/>
+  <rect x="340" y="112" width="260" height="122" rx="8" fill="white" stroke="#D9E3DF"/>
+  <rect x="624" y="112" width="260" height="122" rx="8" fill="white" stroke="#D9E3DF"/>
+  <rect x="908" y="112" width="260" height="122" rx="8" fill="white" stroke="#D9E3DF"/>
+  <text x="80" y="155" font-family="Arial" font-size="18" fill="#64748B">Active monitors</text>
+  <text x="80" y="205" font-family="Arial" font-size="42" font-weight="700" fill="#172121">3</text>
+  <text x="364" y="155" font-family="Arial" font-size="18" fill="#64748B">Current downtime</text>
+  <text x="364" y="205" font-family="Arial" font-size="42" font-weight="700" fill="#172121">1</text>
+  <text x="648" y="155" font-family="Arial" font-size="18" fill="#64748B">Average response</text>
+  <text x="648" y="205" font-family="Arial" font-size="42" font-weight="700" fill="#172121">874 ms</text>
+  <text x="932" y="155" font-family="Arial" font-size="18" fill="#64748B">Recent uptime</text>
+  <text x="932" y="205" font-family="Arial" font-size="42" font-weight="700" fill="#172121">88.9%</text>
+  <rect x="56" y="278" width="720" height="398" rx="8" fill="white" stroke="#D9E3DF"/>
+  <text x="88" y="326" font-family="Arial" font-size="22" font-weight="700" fill="#172121">Monitors</text>
+  <rect x="88" y="370" width="612" height="1" fill="#E2E8F0"/>
+  <circle cx="104" cy="414" r="8" fill="#059669"/>
+  <text x="128" y="421" font-family="Arial" font-size="18" font-weight="700" fill="#172121">Main Website</text>
+  <circle cx="104" cy="494" r="8" fill="#D97706"/>
+  <text x="128" y="501" font-family="Arial" font-size="18" font-weight="700" fill="#172121">Online Ordering API</text>
+  <circle cx="104" cy="574" r="8" fill="#E11D48"/>
+  <text x="128" y="581" font-family="Arial" font-size="18" font-weight="700" fill="#172121">Booking Portal</text>
+  <rect x="808" y="278" width="360" height="398" rx="8" fill="white" stroke="#D9E3DF"/>
+  <text x="840" y="326" font-family="Arial" font-size="22" font-weight="700" fill="#172121">Recent incidents</text>
+  <rect x="840" y="382" width="280" height="74" rx="6" fill="#FFF1F2"/>
+  <text x="860" y="414" font-family="Arial" font-size="16" font-weight="700" fill="#9F1239">Booking Portal down</text>
+  <text x="860" y="440" font-family="Arial" font-size="13" fill="#64748B">Connection timed out</text>
+</svg>

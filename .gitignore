@@ -1,0 +1,11 @@
+.next
+.next-localappdata
+node_modules
+.npm-cache
+.env
+.env*.local
+coverage
+dist
+*.tsbuildinfo
+.vercel
+.DS_Store
